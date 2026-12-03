@@ -13,13 +13,16 @@ function Login_Signup() {
 
     return (
         <>
-            <div className={`w-72 md:w-90 ${bodyBgColor} py-4 p-3 rounded-2xl select-none`}>
+            <div className={`w-72 md:w-90 py-4 p-3 rounded-2xl select-none`}>
 
-                <div className={`grid justify-center m-2 mb-4`}>
-                    <img className={`w-14`} src={`${favicon}`} alt=""/>
-                </div>
+            {/*    <div*/}
+            {/*        className={` flex flex-col gap-10 `}*/}
+            {/*    >*/}
+            {/*        <LoginPage />*/}
+            {/*        <SignupPage/>*/}
+            {/*    </div>*/}
 
-                {isLogin ? <LoginPage setIsLogin={setIsLogin} /> :  <SignupPage setIsLogin={setIsLogin}/>  }
+                {isLogin ? <LoginPage setIsLogin={setIsLogin}  /> :  <SignupPage setIsLogin={setIsLogin}/>  }
             </div>
 
 

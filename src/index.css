@@ -1,33 +1,41 @@
 @import "tailwindcss";
 
 
+.hide-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
 /*Scrollbar Settings*/
 ::-webkit-scrollbar {
     width: 4px;
+
 }
 
 ::-webkit-scrollbar-track {
-    background: #0f172a; /* slate-900 */
+    background: #334155; /* slate-700 */
+    border-radius: 4px;
+
+
 }
 
 ::-webkit-scrollbar-thumb {
-    background: #334155; /* slate-700 */
+    background: #0f172a; /* slate-900 */
     border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: #475569; /* slate-600 */
+    background: #030712; /* slate-950 */
 }
 
 
 /*DarkMode Settings*/
 :root{
-    --bg:white;
+    --bg:#f3f4f6;
     --text:black;
 }
 
 .dark {
-    --bg: #020617;        /* slate-950 */
+    --bg: #030712;        /* slate-950 */
     --text: #ffffff;      /* white text */
 }
 

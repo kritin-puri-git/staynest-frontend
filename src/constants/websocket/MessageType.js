@@ -1,0 +1,10 @@
+
+export const AUTH = "AUTH";
+export const AUTHENTICATED = "AUTHENTICATED"
+export const USER_MESSAGE = "USER_MESSAGE"
+export const CREATE_GROUP = "CREATE_GROUP"
+export const JOIN_GROUP = "JOIN_GROUP"
+export const GROUP_JOINED = "GROUP_JOINED"
+export const GROUP_MESSAGE = "GROUP_MESSAGE"
+export const USER_READ_RECEIPT = "USER_READ_RECEIPT"
+export const GROUP_READ_RECEIPT = "GROUP_READ_RECEIPT"

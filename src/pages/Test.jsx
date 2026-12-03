@@ -1,9 +1,16 @@
+import ChatEmptyState from "../features/chat/components/ChatEmptyState.jsx";
+import ChatPage from "../features/chat/ChatPage.jsx";
+import ChatBox from "../features/chat/components/ChatBox.jsx";
+import MessageBubble from "../features/chat/components/MessageBubble.jsx";
+import ChatSidebar from "../features/chat/components/ChatSidebar.jsx";
+import Navbar from "../components/User/Navbar.jsx";
+import CreateGroupForm from "../features/chat/components/CreateGroupForm.jsx";
+import UserCard from "../features/chat/components/UserCard.jsx";
 function test(){
     return (
         <>
-            <div className={`fixed inset-0 bg-slate-950`}>
-            </div>
-            <img className={`absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-28 rounded-3xl animate pulse w-24 animate-pulse`} src="/favicon.png" alt="logo" />
+            {/*<UserCard name={'name'} username={'username'}/>*/}
+            <CreateGroupForm/>
         </>
     )
 }
