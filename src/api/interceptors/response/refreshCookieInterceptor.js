@@ -41,7 +41,7 @@ function setAuthenticationCookies(response){
 
     const accessToken = authorization.substring(7).trim()
 
-    console.log(accessToken)
+    // console.log(accessToken)
 
     if(!accessToken){
         return createPromiseException(

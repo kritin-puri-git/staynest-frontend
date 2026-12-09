@@ -5,6 +5,7 @@ import logo from "../../assets/img/logo.png";
 import darkModeImg from "../../assets/img/darkMode.png"
 import lightModeImg from "../../assets/img/lightMode.png"
 import {EllipsisVertical} from "lucide-react";
+import logoutUser from "../../services/User/logoutService.js";
 
 function Navbar({setCreateGroup}) {
 
@@ -31,7 +32,7 @@ function Navbar({setCreateGroup}) {
     //Navigation Links
     const headerBtn=[
         {index: 1, name:"Create Group", function: openCreateGroupScreen },
-        {index: 2, name: "Logout", function: null}
+        {index: 2, name: "Logout", function: logoutUser}
     ];
 
     const menuRef = useRef()

@@ -10,7 +10,7 @@ export let socket = null
 let retryCount = 0;
 let retryController = new AbortController()
 
-export async function connect(currentUser){
+export async function connectSocket(currentUser){
 
     if(socket !== null)
         return;
@@ -33,7 +33,7 @@ export async function connect(currentUser){
                 joinGroup(data.data)
             else if (data.type === GROUP_MESSAGE)
                 saveGroupMessage(data.data)
-            console.log(data)
+            // console.log(data)
         } catch (err) {
             console.error("Invalid JSON from WS:", err);
         }
@@ -60,14 +60,14 @@ export async function connect(currentUser){
             socket = null
         }
 
-        if(event.code < 4000 || event.code > 5000){
+        if((event.code < 4000 || event.code > 5000) && event.code !== 1000 ){
             if(retryCount < 3){
                 retryCount = retryCount + 1
 
                 setTimeout(()=>{
                     retryController.abort()
                     retryController = new AbortController()
-                    connect(retryController.signal);
+                    connectSocket(currentUser);
 
                 }, (retryCount**2)*100)
             }
@@ -83,3 +83,14 @@ export async function connect(currentUser){
     };
 
 }
+
+export async function disconnectSocket(){
+    if(!socket) return
+
+    retryCount = 3
+    await socket.close(1000);
+    socket = null;
+
+}
+
+

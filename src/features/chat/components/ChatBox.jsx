@@ -198,7 +198,7 @@ function ChatBox({onBack, User}){
                 ? message.sentAt
                 : new Date(message.sentAt).getTime()
 
-            console.log(message)
+            // console.log(message)
 
             return {
                 messageId: message.messageId,
@@ -414,10 +414,10 @@ function ChatBox({onBack, User}){
                 .first()
     }, [userData])
 
-    useEffect(() => {
-        if(!oldestMessages) return;
-        console.log(oldestMessages)
-    }, [oldestMessages]);
+    // useEffect(() => {
+    //     if(!oldestMessages) return;
+    //     console.log(oldestMessages)
+    // }, [oldestMessages]);
 
     const hasMoreMessages = useRef(true)
     const isFetching = useRef(false);

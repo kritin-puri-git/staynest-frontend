@@ -9,8 +9,9 @@ import {setUser} from "./redux/slices/UserSlice.js";
 
 import {USER} from "./constants/Roles.js";
 
-import {connect} from "./services/User/websocketService.js";
+import {connectSocket} from "./services/User/websocketService.js";
 import profileService from "./services/User/profileService.js";
+import {reInitializeDbs} from "./services/User/dbService.js";
 
 //Public
 const Layout = lazy(() => import("./Layouts/Layout.jsx"));
@@ -35,6 +36,8 @@ function App() {
 
         async function refresh(){
             try {
+
+                await reInitializeDbs();
                 
                 await refreshTokenService(controller.signal);
 
@@ -60,7 +63,7 @@ function App() {
         async function authenticate(){
             const res = await profileService.getMe(controller.signal)
 
-            await connect(res.data.userId);
+            await connectSocket(res.data.userId);
 
             dispatch(setUser(res.data.userId))
         }
